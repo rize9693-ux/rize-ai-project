@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: rize-ai
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3000"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_SECRET
+        generateValue: true
+      - key: FAL_KEY
+        sync: false
+      - key: FAL_MODEL_ID
+        sync: false
+      - key: FAL_DURATION_FIELD
+        value: duration
+      - key: FAL_IMAGE_FIELD
+        value: image_url
+      - key: DB_FILE
+        value: /var/data/rize.sqlite
+    disk:
+      name: rize-data
+      mountPath: /var/data
+      sizeGB: 1
