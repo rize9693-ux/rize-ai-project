@@ -1,4 +1,4 @@
-# RIZE AI — starter full-stack project
+# RIZE AivStudio — starter full-stack project
 
 ## Requirements
 - Node.js 20 or newer
